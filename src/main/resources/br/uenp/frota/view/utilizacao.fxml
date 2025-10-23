@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.uenp.frota.controller.UtilizacaoController"
+      stylesheets="@style.css">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label text="Controle de Utilizações" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="120"/>
+            <ColumnConstraints minWidth="200" prefWidth="300"/>
+        </columnConstraints>
+        
+        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Código da utilização" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        
+        <Label text="Veículo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbVeiculo" promptText="Selecione o veículo" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        
+        <Label text="Motorista:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbMotorista" promptText="Selecione o motorista" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        
+        <Label text="Data Retirada:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <DatePicker fx:id="dpRetirada" promptText="Data de retirada" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        
+        <Label text="Data Devolução:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="dpDevolucao" promptText="Data de devolução (opcional)" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+    
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Salvar" onAction="#salvar" prefWidth="100"/>
+        <Button text="Excluir" onAction="#excluir" prefWidth="100"/>
+        <Button text="Listar" onAction="#listar" prefWidth="100"/>
+        <Button text="Voltar" onAction="#voltar" prefWidth="100"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <Label text="Buscar Utilizações" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+    
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="txtBuscaPlaca" promptText="Buscar por placa" prefWidth="200"/>
+        <Button text="Buscar por Placa" onAction="#buscarPorPlaca" prefWidth="150"/>
+        <DatePicker fx:id="dpBuscaData" promptText="Buscar por data" prefWidth="200"/>
+        <Button text="Buscar por Data" onAction="#buscarPorData" prefWidth="150"/>
+    </HBox>
+    
+    <ListView fx:id="listUtilizacoes" prefHeight="200"/>
+</VBox>

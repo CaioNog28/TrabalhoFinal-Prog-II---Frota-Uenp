@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.uenp.frota.controller.VeiculoController"
+      stylesheets="@style.css">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label text="Cadastro de Veículos" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" prefWidth="100"/>
+            <ColumnConstraints minWidth="200" prefWidth="300"/>
+        </columnConstraints>
+        
+        <Label text="Placa:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtPlaca" promptText="Placa do veículo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        
+        <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtMarca" promptText="Marca" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        
+        <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtModelo" promptText="Modelo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+    
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Salvar" onAction="#salvar" prefWidth="100"/>
+        <Button text="Excluir" onAction="#excluir" prefWidth="100"/>
+        <Button text="Listar" onAction="#listar" prefWidth="100"/>
+        <Button text="Voltar" onAction="#voltar" prefWidth="100"/>
+    </HBox>
+    
+    <ListView fx:id="listVeiculos" prefHeight="200"/>
+</VBox>

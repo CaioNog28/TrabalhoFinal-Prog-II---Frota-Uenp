@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="15" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.uenp.frota.controller.MenuController"
+      stylesheets="@style.css">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+    
+    <Label text="Menu Principal" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+    <Label text="Sistema de Controle de Frota UENP" style="-fx-font-size: 12;"/>
+    
+    <Separator prefWidth="300"/>
+    
+    <Button text="Usuários" onAction="#abrirUsuarios" prefWidth="250"/>
+    <Button text="Motoristas" onAction="#abrirMotoristas" prefWidth="250"/>
+    <Button text="Veículos" onAction="#abrirVeiculos" prefWidth="250"/>
+    <Button text="Utilizações" onAction="#abrirUtilizacoes" prefWidth="250"/>
+    
+    <Separator prefWidth="300"/>
+    
+    <Button text="Sair" onAction="#sair" prefWidth="250" style="-fx-background-color: #d32f2f;"/>
+</VBox>
